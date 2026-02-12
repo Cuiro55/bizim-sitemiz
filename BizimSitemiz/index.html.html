@@ -1,0 +1,96 @@
+
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+    <meta charset="UTF-8">
+    <title>Esra & Ömer | Aşkımızın Hikayesi ❤️</title>
+    <style>
+        body { background-color: #fff0f3; margin: 0; font-family: 'Segoe UI', sans-serif; text-align: center; color: #444; }
+        .header { padding: 50px 20px; background: #ff4d6d; color: white; }
+        .names { font-size: 3rem; margin: 0; }
+        .counter-box { background: white; width: fit-content; min-width: 200px; margin: -30px auto 30px; padding: 20px; border-radius: 50px; box-shadow: 0 10px 20px rgba(0,0,0,0.1); border: 3px solid #ff4d6d; }
+        #gunler { font-size: 2.5rem; color: #ff4d6d; font-weight: bold; }
+        
+        /* FOTOĞRAF IZGARASI (GRID) */
+        .gallery { 
+            display: grid; 
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr)); 
+            gap: 15px; 
+            padding: 20px; 
+            max-width: 1200px; 
+            margin: 0 auto; 
+        }
+        
+        .gallery img { 
+            width: 100%; 
+            height: 300px; 
+            object-fit: cover; 
+            border-radius: 15px; 
+            border: 5px solid white;
+            box-shadow: 0 5px 15px rgba(0,0,0,0.1);
+            transition: transform 0.3s;
+        }
+        .gallery img:hover { transform: scale(1.05); }
+
+        .note { font-size: 1.5rem; color: #c9184a; font-style: italic; padding: 50px; margin-bottom: 80px; }
+
+        /* Müzik Çalar Tasarımı */
+        .music-player {
+            position: fixed;
+            bottom: 20px;
+            right: 20px;
+            background: rgba(255, 77, 109, 0.9);
+            padding: 15px;
+            border-radius: 20px;
+            box-shadow: 0 5px 15px rgba(0,0,0,0.2);
+            z-index: 1000;
+            color: white;
+        }
+        .music-player p { margin: 0 0 10px 0; font-size: 14px; font-weight: bold; }
+        audio { height: 35px; width: 220px; }
+    </style>
+</head>
+<body>
+
+    <div class="header">
+        <h1 class="names">ESRA & ÖMER</h1>
+        <p>İyi ki Varsın, İyi ki Benimsin...</p>
+    </div>
+
+    <div class="counter-box">
+        <div id="gunler">0</div>
+        <p style="margin:0; font-weight:bold;">GÜNDÜR BERABERİZ</p>
+    </div>
+
+    <div class="gallery" id="foto-galeri">
+    </div>
+
+    <div class="note">"Seninle geçen her saniye benim en büyük hazinem ÇİÇEĞİM..."</div>
+
+    <div class="music-player">
+        <p>🎵 Sezen Aksu - Tutuklu</p>
+        <audio controls autoplay loop>
+            <source src="tutuklu.mp3" type="audio/mpeg">
+            Tarayıcınız müzik çalma özelliğini desteklemiyor.
+        </audio>
+    </div>
+    <script>
+        // FOTOĞRAFLARI OTOMATİK EKLEME
+        const galeri = document.getElementById('foto-galeri');
+        const toplamFoto = 16; 
+
+        for(let i = 1; i <= toplamFoto; i++) {
+            const img = document.createElement('img');
+            img.src = `foto${i}.jpg`; 
+            img.onerror = function() { this.src = `foto${i}.png`; };
+            galeri.appendChild(img);
+        }
+
+        // TARİH HESAPLAMA
+        const baslangic = new Date(2024, 0, 1); 
+        const bugun = new Date();
+        const fark = Math.abs(bugun - baslangic);
+        document.getElementById('gunler').innerText = Math.floor(fark / (1000 * 60 * 60 * 24));
+    </script>
+</body>
+</html>
